@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Order Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div>
+            <p class="eyebrow">Spring Boot Store</p>
+            <h1>E-Commerce Order Manager</h1>
+        </div>
+        <div class="header-stat">
+            <span id="orderCount">0</span>
+            <small>Orders</small>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel">
+            <div class="section-title">
+                <h2>Customer Information</h2>
+                <span>Step 1</span>
+            </div>
+            <form id="customerForm" class="form-grid">
+                <label>
+                    Full name
+                    <input id="fullName" type="text" placeholder="Asha Sharma" required>
+                </label>
+                <label>
+                    Email
+                    <input id="email" type="email" placeholder="asha@example.com" required>
+                </label>
+                <label>
+                    Phone
+                    <input id="phone" type="tel" placeholder="9876543210" required>
+                </label>
+                <label class="full">
+                    Address
+                    <textarea id="address" rows="3" placeholder="House number, street, city" required></textarea>
+                </label>
+                <button type="submit">Save Customer</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="section-title">
+                <h2>Place Order</h2>
+                <span>Step 2</span>
+            </div>
+            <form id="orderForm" class="form-grid">
+                <label class="full">
+                    Customer
+                    <select id="customerSelect" required>
+                        <option value="">Select customer</option>
+                    </select>
+                </label>
+                <label class="full">
+                    Product
+                    <select id="productSelect" required></select>
+                </label>
+                <label>
+                    Quantity
+                    <input id="quantity" type="number" min="1" value="1" required>
+                </label>
+                <label>
+                    Payment mode
+                    <select id="paymentMode" required>
+                        <option value="CASH_ON_DELIVERY">Cash on Delivery</option>
+                        <option value="CREDIT_CARD">Credit Card</option>
+                        <option value="DEBIT_CARD">Debit Card</option>
+                        <option value="UPI">UPI</option>
+                        <option value="NET_BANKING">Net Banking</option>
+                        <option value="ONLINE">Online (Card / UPI)</option>
+                    </select>
+                </label>
+                <div id="paymentDetails" style="display:none" class="full">
+                    <label>
+                        Payment info
+                        <input id="paymentInfo" type="text" placeholder="Card number or UPI id / token">
+                    </label>
+                </div>
+                <button type="submit">Place Order</button>
+            </form>
+        </section>
+
+        <section class="panel products-panel">
+            <div class="section-title">
+                <h2>Products</h2>
+                <span>Catalog</span>
+            </div>
+            <div id="productList" class="product-list"></div>
+        </section>
+
+        <section class="panel orders-panel">
+            <div class="section-title">
+                <h2>Recent Orders</h2>
+                <span>Live</span>
+            </div>
+            <div id="orderList" class="order-list empty">No orders yet.</div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+</body>
+</html>
